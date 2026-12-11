@@ -123,3 +123,5 @@ docker-compose.prod.yml
 package-lock.json
 yarn.lock
 # Keep pnpm-lock.yaml since you're using pnpm
+# Firebase web config (use VITE_FIREBASE_* env vars instead)
+firebase-applet-config.json
