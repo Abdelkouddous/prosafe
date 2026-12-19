@@ -130,6 +130,16 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
   };
 
   const loginWithGoogle = async () => {
+    if (!firebaseAuth) {
+      const error = new Error("Google sign-in is not configured.");
+      toast({
+        title: "Google Sign-In Unavailable",
+        description: "Google sign-in isn't available right now. Please use email or the demo.",
+        variant: "destructive",
+        duration: 5000,
+      });
+      return Promise.reject(error);
+    }
     try {
       const credential = await signInWithPopup(firebaseAuth, googleAuthProvider);
       const idToken = await credential.user.getIdToken();
@@ -176,9 +186,11 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
 
   const logout = () => {
     clearSession();
-    void signOut(firebaseAuth).catch(() => {
-      /* ignore firebase sign-out if not signed in via firebase */
-    });
+    if (firebaseAuth) {
+      void signOut(firebaseAuth).catch(() => {
+        /* ignore firebase sign-out if not signed in via firebase */
+      });
+    }
   };
 
   const isAdmin = !!user?.roles?.includes("admin");
