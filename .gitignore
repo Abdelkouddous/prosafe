@@ -125,3 +125,14 @@ yarn.lock
 # Keep pnpm-lock.yaml since you're using pnpm
 # Firebase web config (use VITE_FIREBASE_* env vars instead)
 firebase-applet-config.json
+
+# Secrets and key files (keep them in environment variables or a secret manager)
+**/.env*backup*
+**/.env_backup*
+*.pem
+*.key
+*.p12
+*.pfx
+serviceAccount*.json
+service-account*.json
+*-firebase-adminsdk-*.json
